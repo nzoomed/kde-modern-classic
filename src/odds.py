@@ -2,7 +2,7 @@
 scrolling page, Discover's git folder, KDE Connect's reply, and aliases for the rest. Runs after elisa.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from settingstrace import _teal, _arrow_pts, _badge, _poly
 
 
@@ -195,7 +195,7 @@ def _emblem_only(emblem, box, pad=1.5):
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None
@@ -231,13 +231,13 @@ def write(out):
             if os.path.lexists(p):
                 os.remove(p)
             open(p, "w").write(make().svg(px))
-            for f in os.listdir(f"{out}/scalable/places"):          # names that share it (folder-desktop ...)
+            for f in sorted(os.listdir(f"{out}/scalable/places")):          # names that share it (folder-desktop ...)
                 lp = f"{out}/scalable/places/{f}"
                 q = f"{out}/{sub}/places/{f}"
                 if os.path.islink(lp) and os.readlink(lp) == f"{name}.svg" and not os.path.lexists(q):
                     os.symlink(f"{name}.svg", q)
     for name, body in SYMBOLIC_WINDOW.items():
-        for c in os.listdir(f"{out}/scalable"):
+        for c in contexts(out):
             p = f"{out}/scalable/{c}/{name}.svg"
             if os.path.lexists(p):
                 os.remove(p)

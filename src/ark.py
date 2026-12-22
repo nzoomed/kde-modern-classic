@@ -3,7 +3,7 @@ remove), so Ark no longer falls back to Breeze. Built on the open cardboard box 
 recoloured to KDE Classic Ark's orange, with arrows going in or out.
 """
 import os
-from gen import Icon, INK, LW
+from gen import contexts, Icon, INK, LW
 from actions import _mpath
 from settingstrace import _teal, _arrow_pts, _poly, _badge
 
@@ -102,7 +102,7 @@ def write(out):
                 os.remove(p)          # replaces an earlier alias (archive-remove pointed at edit-delete)
             open(p, "w").write(_ic(fn)().svg(64))
             n += 1
-    ctxs = os.listdir(f"{out}/scalable")
+    ctxs = contexts(out)
     for a, t in ARK_ALIASES.items():
         ctx, name = t.split("/")
         if os.path.exists(f"{out}/scalable/{ctx}/{name}.svg") and not any(os.path.lexists(f"{out}/scalable/{c}/{a}.svg") for c in ctxs):

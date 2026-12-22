@@ -10,7 +10,7 @@ qbittorrent-tray-mono) are deliberately not drawn: third-party logos stay the ap
 Runs after apps2.py (it embeds icons that are already built).
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from actions import _mpath, GREEN
 from settingstrace import _badge, _ok, _no
 from settings import _person
@@ -197,7 +197,7 @@ QB_ALIASES = {
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None

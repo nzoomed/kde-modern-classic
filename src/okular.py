@@ -3,7 +3,7 @@ icons it asks for that the rest of the set did not already cover. Runs after kde
 anywhere.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from settingstrace import _teal, _arrow_pts, _badge, _poly, _double_arrow
 
 
@@ -237,7 +237,7 @@ OK_ALIASES = {
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None

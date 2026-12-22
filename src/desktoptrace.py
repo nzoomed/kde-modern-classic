@@ -5,7 +5,7 @@ plus aliases where the meaning matches an icon already drawn.
 Arrows follow STYLE.md (teal); the 'new' sparkle, pencil and badges are shared with the other sets.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from actions import _mpath
 from uitrace import _sparkle, _new_badge, _pencil, _iso_cube
 from settingstrace import _teal, _arrow_pts, _double_arrow, _page, _lines, _badge, _no, _poly
@@ -438,7 +438,7 @@ def write(out):
         if not os.path.exists(f"{d}/{name}.svg"):
             missing.append(t)
             continue
-        if not any(os.path.lexists(f"{out}/scalable/{c}/{a}.svg") for c in os.listdir(f"{out}/scalable")):
+        if not any(os.path.lexists(f"{out}/scalable/{c}/{a}.svg") for c in contexts(out)):
             os.symlink(f"{name}.svg", f"{d}/{a}.svg")
     if missing:
         print("desktoptrace: alias targets missing:", missing)

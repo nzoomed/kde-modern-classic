@@ -7,7 +7,7 @@ State badges are the shell's round badges; arrows follow STYLE.md (teal); signal
 glossy blue of the Bluetooth icon for lit bars and grey for unlit ones.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from actions import _mpath
 from settingstrace import _battery, _teal, _arrow_pts, _double_arrow, _badge, _ok, _no, _poly, _page, _speaker
 
@@ -770,7 +770,7 @@ def write(out):
             open(f"{d}/{name}.svg", "w").write(fn().svg(64))
             n += 1
     missing = []
-    ctxs = os.listdir(f"{out}/scalable")
+    ctxs = contexts(out)
     for a, t in TT_ALIASES.items():
         ctx, name = t.split("/")
         d = f"{out}/scalable/{ctx}"

@@ -4,7 +4,7 @@ Ark and Spectacle for every icon they ask for. Most map onto drawings already in
 Gwenview app icon ...) are drawn here. Runs last, so its aliases can point anywhere.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from actions import _mpath
 from settingstrace import _teal, _arrow_pts, _badge, _ok, _no, _poly
 
@@ -301,7 +301,7 @@ KA_ALIASES = {
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None

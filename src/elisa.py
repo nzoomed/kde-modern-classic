@@ -2,7 +2,7 @@
 lyrics, playlists) and the queue actions. Runs after kate, so aliases can point anywhere.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from settingstrace import _teal, _arrow_pts, _badge, _poly
 
 
@@ -202,7 +202,7 @@ for _n in ("view-media-track", "view-media-artist", "view-media-lyrics", "view-m
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None

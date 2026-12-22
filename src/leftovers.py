@@ -4,7 +4,7 @@ theme's style, plus aliases for names that mean the same as icons already in the
 Runs after every other module, so its aliases can point anywhere.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from actions import _mpath
 from settingstrace import _teal, _arrow_pts, _double_arrow, _badge, _ok, _no, _poly, _page
 
@@ -275,7 +275,7 @@ def write(out):
             open(f"{d}/{name}.svg", "w").write(_ic(fn)().svg(64))
             n += 1
     missing = []
-    ctxs = os.listdir(f"{out}/scalable")
+    ctxs = contexts(out)
     for a, t in LO_ALIASES.items():
         ctx, name = t.split("/")
         d = f"{out}/scalable/{ctx}"

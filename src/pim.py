@@ -5,8 +5,8 @@ Most of these are an existing drawing with a small marker, so they are composed 
 already in the built theme (`_embed`), with their gradient ids renamed so several can share one file.
 Runs last, after every other module has written its icons.
 """
-import glob, math, os, re
-from gen import Icon, INK, LW, circle, rrect
+import math, os, re
+from gen import contexts, Icon, INK, LW, circle, rrect
 from settingstrace import _teal, _arrow_pts, _badge, _ok, _no, _poly
 
 OUT = None          # set by write(); the preview script sets it to the last build
@@ -23,7 +23,7 @@ def _ic(fn):
 
 def _src(name):
     root = OUT or os.path.join(os.path.dirname(os.path.abspath(__file__)), "KDE-Classic-Vector")
-    hits = glob.glob(f"{root}/scalable/*/{name}.svg")
+    hits = [p for p in (f"{root}/scalable/{c}/{name}.svg" for c in contexts(root)) if os.path.exists(p)]
     if not hits:
         raise FileNotFoundError(name)
     return open(os.path.realpath(hits[0])).read()
@@ -353,7 +353,7 @@ for _ctx in PIM.values():
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None

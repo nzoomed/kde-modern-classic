@@ -2,7 +2,7 @@
 plugins ask for. Runs after okular, so aliases can point anywhere.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from settingstrace import _teal, _arrow_pts, _badge, _poly
 from okular import _pg
 
@@ -221,7 +221,7 @@ for _n in ("vcs-commit", "vcs-push", "vcs-pull", "vcs-branch", "vcs-diff", "debu
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None

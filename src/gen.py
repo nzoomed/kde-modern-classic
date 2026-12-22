@@ -27,6 +27,16 @@ BAND = {
 }
 
 
+CONTEXTS = ("places", "actions", "mimetypes", "apps", "status", "devices", "emblems")
+
+
+def contexts(out):
+    """The theme's icon folders, always in the same order. When a name exists in two of them, aliases follow the first,
+    so using os.listdir() here would make the build depend on the computer it runs on."""
+    have = os.listdir(f"{out}/scalable")
+    return [c for c in CONTEXTS if c in have] + sorted(set(have) - set(CONTEXTS))
+
+
 class Icon:
     def __init__(self):
         self.defs, self.body, self.n = [], [], 0

@@ -6,7 +6,7 @@ Arrows follow STYLE.md (teal #0087AE, pale #C5E4EF highlight, mitred corners); s
 round badges from the shell icons. Lighting from the top-left, Qt-SVG safe.
 """
 import math, os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from actions import _mpath, TEAL, _curl_points
 
 def _ic(fn):
@@ -688,7 +688,7 @@ def write(out):
         if not os.path.exists(f"{d}/{name}.svg"):
             missing.append(t)
             continue
-        if not any(os.path.lexists(f"{out}/scalable/{c}/{a}.svg") for c in os.listdir(f"{out}/scalable")):
+        if not any(os.path.lexists(f"{out}/scalable/{c}/{a}.svg") for c in contexts(out)):
             os.symlink(f"{name}.svg", f"{d}/{a}.svg")
     if missing:
         print("settingstrace: alias targets missing:", missing)

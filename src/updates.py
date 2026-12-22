@@ -3,7 +3,7 @@ updates are a box with a coloured arrow badge (blue / orange / red by priority, 
 and Discover itself is the open box with software inside. Runs after pim.
 """
 import os
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from settingstrace import _badge, _ok
 
 
@@ -93,7 +93,7 @@ def write(out):
     n = 0
     for ctx, icons in reg.items():
         for name, fn in icons.items():
-            for c in os.listdir(f"{out}/scalable"):
+            for c in contexts(out):
                 p = f"{out}/scalable/{c}/{name}.svg"
                 if os.path.lexists(p):
                     os.remove(p)
@@ -101,7 +101,7 @@ def write(out):
             n += 1
     # the -symbolic names follow the drawings into status/ (earlier modules linked them in actions/)
     for name in reg.get("status", {}):
-        for c in os.listdir(f"{out}/scalable"):
+        for c in contexts(out):
             p = f"{out}/scalable/{c}/{name}-symbolic.svg"
             if os.path.lexists(p):
                 os.remove(p)

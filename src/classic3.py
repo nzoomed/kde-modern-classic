@@ -8,7 +8,7 @@ docs/ROADMAP.md).
 import math
 import os
 import random
-from gen import Icon, INK, LW, circle, rrect
+from gen import contexts, Icon, INK, LW, circle, rrect
 from filetypes import page, e_label, e_perf
 
 GOLD = [(0, "#fff3b0"), (.35, "#fcd44c"), (.7, "#e09a14"), (1, "#8a4c04")]
@@ -516,7 +516,7 @@ LINKS = {
 
 
 def _find(out, name):
-    return [f"{out}/scalable/{c}/{name}.svg" for c in sorted(os.listdir(f"{out}/scalable"))
+    return [f"{out}/scalable/{c}/{name}.svg" for c in contexts(out)
             if os.path.lexists(f"{out}/scalable/{c}/{name}.svg")]
 
 
@@ -545,8 +545,8 @@ def write(out):
     for name, target in LINKS.items():
         _repoint(out, name, target)
     # links that named the old place of a drawing that changed folder
-    for c in os.listdir(f"{out}/scalable"):
-        for f in os.listdir(f"{out}/scalable/{c}"):
+    for c in contexts(out):
+        for f in sorted(os.listdir(f"{out}/scalable/{c}")):
             p = f"{out}/scalable/{c}/{f}"
             if os.path.islink(p) and not os.path.exists(p):
                 t = os.path.basename(os.readlink(p))[:-4]

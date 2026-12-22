@@ -3,7 +3,7 @@
 Runs after updates, so it can embed and alias anything already built.
 """
 import os
-from gen import Icon, INK, LW
+from gen import contexts, Icon, INK, LW
 
 
 def _ic(fn):
@@ -238,7 +238,7 @@ for kind, target in {"oasis-text": "x-office-document", "oasis-spreadsheet": "x-
 
 
 def _find(out, name):
-    for ctx in os.listdir(f"{out}/scalable"):
+    for ctx in contexts(out):
         if os.path.lexists(f"{out}/scalable/{ctx}/{name}.svg"):
             return ctx
     return None
