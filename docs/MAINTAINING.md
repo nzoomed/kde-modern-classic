@@ -16,6 +16,9 @@
 
 ## Where things live in `src/`
 
+- Redraws from the KDE 3 originals (2026-12-22): `classic3.py`, which runs last and replaces earlier drawings of KAlarm,
+  Tips, Password, Go To, System, KNotes, Perl, TeX/DVI, Blur, Ellipse, Rectangle and Contrast. It also holds
+  `ktouch()`, which isn't built (see `ROADMAP.md`).
 - Community app icons: `apps2.py` (`COMMUNITY`, `COMMUNITY_ALIASES`): ktorrent, kid3, qdbusviewer,
   utilities-terminal_su, mpv. Firefox's generic browser picture (`web_browser_window`) is only for the add-on.
 - Supplied SVGs: `apps2.py` `SUPPLIED` (Gwenview). The drawn eye `gwenview()` is kept on record.

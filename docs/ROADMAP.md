@@ -404,10 +404,12 @@ separate.
 
 ### 11. To revisit (2026-10-30)
 
-- [ ] **Perl clam.** KDE 3 drew Perl files as an open golden clam with a pearl (`shellscript2.png`). A traced redraw
-  is in `src/alt/perl_clam_draft.py`; it lines up with the original but doesn't look right yet. Perl keeps the
-  script icon with the blue "pl" label meanwhile.
-- [ ] **KTouch hand.** The silver keyboard is done; the hand still needs work (`src/alt/ktouch_draft.py`).
+- [x] **Perl clam.** Redrawn from KDE 3's open clam with a pearl (2026-12-22, `src/classic3.py`).
+- [ ] **KTouch hand: needs a future revision.** The version to use for now (2026-12-22) is `ktouch()` in
+  `src/classic3.py`: the hand is traced over KDE 3's 32 px `ktouch.png`, with a straight left side and the three bent
+  fingers shaded as a fist. It is good enough to ship in the optional KDE Apps set but isn't quite right yet; the bent
+  fingers and knuckles are the part to revisit. Not built into the main theme. The first drafts are in
+  `src/alt/ktouch_draft.py`.
 - [ ] **Small folder icons: emblem only or folder kept? (feedback wanted).** At 16 and 22 px, Home, Downloads,
   Documents, Music, Pictures, Videos and Cloud show just their emblem; the other emblem folders keep the folder
   with a larger emblem. Candidates for emblem only, being kinds of place: Templates, Public share, Network folder

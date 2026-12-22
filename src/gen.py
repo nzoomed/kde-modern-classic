@@ -42,6 +42,12 @@ class Icon:
         self.defs.append(f'<linearGradient id="{i}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{s}</linearGradient>')
         return f"url(#{i})"
 
+    def lgu(self, stops, x1, y1, x2, y2):
+        """A linear gradient between two points on the icon's own grid rather than across the shape's box."""
+        u = self.lg(stops, f"{x1:.2f}", f"{y1:.2f}", f"{x2:.2f}", f"{y2:.2f}")
+        self.defs[-1] = self.defs[-1].replace(">", ' gradientUnits="userSpaceOnUse">', 1)
+        return u
+
     def rg(self, stops, cx=.38, cy=.32, r=.75):
         i = self.gid("r")
         s = "".join(f'<stop offset="{o}" stop-color="{c}"' + (f' stop-opacity="{a}"' if a != 1 else "") + "/>"
@@ -651,6 +657,8 @@ def main():
     apps2.write(OUT)
     import qbittorrent
     qbittorrent.write(OUT)
+    import classic3
+    classic3.write(OUT)
     import darkedge
     darkedge.write(OUT)
     broken = [os.path.join(dp, f) for dp, dn, fn in os.walk(OUT) for f in fn

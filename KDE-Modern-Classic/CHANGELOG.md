@@ -1,5 +1,18 @@
 # Changelog
 
+## KDE Modern Classic – 2026-12-22
+
+### Improvements
+
+- **Redrawn from the KDE 3 originals**, several of which had been borrowing another icon's drawing: KAlarm (brass alarm
+  clock, was a stopwatch), Tips (light bulb, was a computer), Password (gold key traced from
+  KDE 3's, was the Users icon), Go To
+  (footprints, was the Next arrow), the System category (silver and gold gears, was the same as Utilities), and KNotes
+  and the Sticky Notes widget (a pad with a pen, was a flat note).
+- **Perl scripts**: KDE 3's open golden clam with a pearl, from 32 px up.
+- **TeX and DVI files**: a shaggy lion with red glasses, much closer to KDE 3's.
+- **Blur, Ellipse, Rectangle and Contrast** now have the dark outline, gloss and shading of the rest of the set.
+
 ## KDE Modern Classic – 2026-11-09
 
 ### Fixes
